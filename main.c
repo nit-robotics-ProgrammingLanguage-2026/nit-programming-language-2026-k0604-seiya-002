@@ -1,26 +1,26 @@
 #include <stdio.h>
 int main(void)
 {
-    int n;
+    int inputNumber;
     long sum = 0;
 
-    scanf("%d", &n);
+    scanf("%d", &inputNumber);
 
     // 負の数が入力された場合はNGを表示する
-    if (n < 0) {
+    if (inputNumber < 0) {
         printf("NG");
         return 0;
     }
 
-    // 1からnまでの整数を順番に調べる
-    for (int number = 1; number <= n; number++) {
+    // 1から入力された数まで順番に調べる
+    for (int number = 1; number <= inputNumber; number++) {
 
         // 3の倍数または5の倍数は合計しない
         if (number % 3 == 0 || number % 5 == 0) {
             continue;
         }
 
-        // 条件に当てはまる整数を合計する
+        // 条件に当てはまる数を合計する
         sum += number;
     }
 
