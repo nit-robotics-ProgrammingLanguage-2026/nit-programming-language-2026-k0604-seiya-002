@@ -1,2 +1,30 @@
 #include <stdio.h>
-int main(void){int a;long s=0;scanf("%d",&a);if(a<0){printf("NG");return 0;}for(int i=1;;i++){if(i>a)break;if(i%3==0||i%5==0)continue;s+=i;}printf("%ld",s);return 0;}
+int main(void)
+{
+    int n;
+    long sum = 0;
+
+    scanf("%d", &n);
+
+    // 負の数が入力された場合はNGを表示する
+    if (n < 0) {
+        printf("NG");
+        return 0;
+    }
+
+    // 1からnまでの整数を順番に調べる
+    for (int number = 1; number <= n; number++) {
+
+        // 3の倍数または5の倍数は合計しない
+        if (number % 3 == 0 || number % 5 == 0) {
+            continue;
+        }
+
+        // 条件に当てはまる整数を合計する
+        sum += number;
+    }
+
+    printf("%ld", sum);
+
+    return 0;
+}
